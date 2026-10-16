@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import { Anybody, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
@@ -25,9 +26,13 @@ export const metadata: Metadata = {
   },
 }
 
+const anybody = Anybody({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-anybody', display: 'swap' })
+const instrument = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-instrument', display: 'swap' })
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' })
+
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#080909',
+  themeColor: '#101417',
   userScalable: false,
 }
 
@@ -38,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
+      <body className={`${anybody.variable} ${instrument.variable} ${plexMono.variable} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
