@@ -45,6 +45,20 @@ button { font: inherit; }
 .font-display { font-family: var(--font-anybody), Arial, Helvetica, sans-serif; }
 .font-tech { font-family: var(--font-plex-mono), monospace; }
 .editorial-rule { border-left: 2px solid var(--vermilion); padding-left: 1rem; }
+.dbc-motif { display: inline-block; width: 1.8rem; height: 1px; margin-right: .55rem; vertical-align: middle; background: currentColor; opacity: .75; }
+.dbc-motif::after { content: ''; display: block; width: 4px; height: 4px; margin-top: -2px; margin-left: 1.55rem; border-radius: 999px; background: var(--vermilion); }
+.dbc-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(16,20,23,.82) 0%, rgba(16,20,23,.12) 52%, rgba(16,20,23,.05) 100%); }
+.dbc-hero-image { filter: saturate(.82) contrast(1.06); transform: scale(1.025); animation: hero-arrive 1.4s cubic-bezier(.2,.75,.2,1) both; }
+.dbc-hero-copy { z-index: 1; animation: copy-arrive .9s .15s cubic-bezier(.2,.75,.2,1) both; }
+.dbc-kicker, .dbc-section-kicker { display: flex; align-items: center; }
+.vehicle-card { transition: transform .5s cubic-bezier(.2,.75,.2,1); }
+.vehicle-card:hover { transform: translateY(-6px); }
+.featured-campaign { border-top: 1px solid rgba(241,238,231,.18); }
+.featured-campaign::before { content: 'DBC / 02'; position: absolute; left: 1.25rem; top: 1.5rem; z-index: 2; font: 10px var(--font-plex-mono), monospace; letter-spacing: .16em; color: rgba(241,238,231,.65); }
+.mobile-inspection-cta { transition: transform .25s ease, filter .25s ease; }
+.mobile-inspection-cta:active { transform: scale(.98); filter: brightness(.92); }
+@keyframes hero-arrive { from { opacity: 0; transform: scale(1.09); } to { opacity: 1; transform: scale(1.025); } }
+@keyframes copy-arrive { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .light-editorial { background: var(--bone); color: var(--obsidian); }
 .light-editorial .text-white\/65 { color: color-mix(in srgb, var(--obsidian) 72%, transparent); }
 .light-editorial .text-white\/55, .light-editorial .text-white\/50, .light-editorial .text-white\/45 { color: color-mix(in srgb, var(--obsidian) 58%, transparent); }
