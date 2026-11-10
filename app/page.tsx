@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Fuel, Gauge, Heart, LayoutDashboard, MapPin, Menu, MessageCircle, Search, Settings2, ShieldCheck, SlidersHorizontal, X } from 'lucide-react'
 
 type Vehicle = {
@@ -35,6 +35,47 @@ export default function Page() {
   const [inspectionMode,setInspectionMode] = useState('At the showroom')
   const [sent,setSent] = useState(false)
   const [mobileFilters,setMobileFilters] = useState(false)
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    document.documentElement.classList.add('has-reveal');
+    const selector = '.hero-content > *, .hero-index, .hero-caption, .intro-strip > *, .section-heading, .filter-bar, .vehicle-card, .inventory-disclaimer, .experience-image, .experience-copy > *, .contact-section > *, .admin-page > *, .inventory-panel, .vehicle-modal';
+    const reveal = (root: ParentNode) => {
+      const nodes = root.querySelectorAll<HTMLElement>(selector);
+      nodes.forEach((node, index) => {
+        if (node.classList.contains('reveal-pending')) return;
+        node.classList.add('reveal-pending');
+        if (node.matches('.vehicle-card')) node.style.setProperty('--reveal-delay', (index % 2) * 90 + 'ms');
+        observer.observe(node);
+      });
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    reveal(document);
+    const mutations = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node instanceof HTMLElement) {
+          if (node.matches(selector)) {
+            node.classList.add('reveal-pending');
+            observer.observe(node);
+          }
+          reveal(node);
+        }
+      }));
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+      document.documentElement.classList.remove('has-reveal');
+    };
+  }, []);
   const filtered = useMemo(() => {
     const list = vehicles.filter(v => v.status !== 'Sold' && (make === 'All makes' || v.make === make) && (body === 'All body types' || v.body === body) && [v.make,v.model,v.trim,String(v.year)].join(' ').toLowerCase().includes(query.toLowerCase()))
     return [...list].sort((a,b) => sort === 'price-low' ? a.price-b.price : sort === 'price-high' ? b.price-a.price : sort === 'newest' ? b.year-a.year : Number(Boolean(b.featured))-Number(Boolean(a.featured)))
