@@ -24,3 +24,8 @@
 
 /* Typography hierarchy: Syne headlines, Satoshi interface/subheads, Plus Jakarta Sans body. */
 .brand-name,.desktop-nav,.admin-link,.header-cta,.hero-button,.contact-button,.section-subtitle,.vehicle-trim,.vehicle-meta span,.vehicle-price button,.text-link,.intro-right,.experience-points b,.experience-points small,.form-row label,.modal-description,.muted,.stat-card span,.stat-card small,.workflow-step p,.outline-button,.filter-toggle,.filters select,.search-field input{font-family:var(--font-satoshi)}
+
+/* Crimson is reserved for commercial emphasis and conversion actions. */
+.vehicle-price strong,.modal-price,.collection-count strong,.stat-card strong{color:var(--accent)}
+.submit-enquiry{background:var(--accent);color:#121212}
+.submit-enquiry:disabled{opacity:.4;cursor:not-allowed}
