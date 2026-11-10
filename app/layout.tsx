@@ -1,5 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Cormorant_Garamond, IBM_Plex_Mono, Manrope } from 'next/font/google'
+import { IBM_Plex_Mono, Plus_Jakarta_Sans, Syne } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   },
 }
 
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['400','500','600','700'], variable: '--font-cormorant', display: 'swap' })
-const manrope = Manrope({ subsets: ['latin'], weight: ['400','500','600','700','800'], variable: '--font-manrope', display: 'swap' })
+const syne = Syne({ subsets: ['latin'], weight: ['400','500','600','700','800'], variable: '--font-syne', display: 'swap' })
+const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400','500','600','700','800'], variable: '--font-plus-jakarta', display: 'swap' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400','500'], variable: '--font-plex-mono', display: 'swap' })
 
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#111310' }
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#121212' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={cormorant.variable + ' ' + manrope.variable + ' ' + plexMono.variable + ' antialiased'}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en"><head><link rel="preconnect" href="https://api.fontshare.com" /><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet" /></head><body className={syne.variable + ' ' + plusJakarta.variable + ' ' + plexMono.variable + ' antialiased'}>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
