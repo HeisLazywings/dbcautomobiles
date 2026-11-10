@@ -291,3 +291,172 @@ td{font-family:var(--font-plus-jakarta);font-size:12px;line-height:1.55;color:#D
 .status-pill.available{color:#4E6654;border-color:rgba(78,102,84,.35)}
 .status-pill.reserved{color:#666;border-color:rgba(18,18,18,.2)}
 .status-pill.sold{color:#777;border-color:rgba(18,18,18,.16)}
+
+
+/* ── Darkroom showroom system ─────────────────────────────────────────── */
+:root{
+  --showroom-radius:24px;
+  --showroom-pill:100px;
+  --showroom-glass:rgba(255,255,255,.028);
+  --showroom-glass-hover:rgba(255,255,255,.052);
+  --showroom-edge:rgba(229,229,229,.13);
+  --showroom-edge-hot:rgba(255,0,60,.38);
+  --showroom-crimson-halo:0 8px 28px rgba(255,0,60,.16),0 0 46px rgba(255,0,60,.08);
+  --showroom-ease:cubic-bezier(.22,.72,.18,1);
+}
+.aym-shell{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 58% 34% at 84% 23%,rgba(104,12,34,.105),transparent 72%),
+    radial-gradient(ellipse 48% 30% at 8% 64%,rgba(104,12,34,.065),transparent 74%),
+    var(--ink);
+}
+.site-header{background:rgba(18,18,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hero{isolation:isolate;overflow:hidden}
+.hero:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(72vw,900px);height:min(55vw,650px);right:-12%;top:-22%;
+  background:radial-gradient(ellipse,rgba(145,10,43,.18),rgba(91,8,28,.075) 36%,transparent 72%);
+  filter:blur(38px);
+}
+.collection-section{position:relative;isolation:isolate}
+.collection-section:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:60%;height:420px;top:3%;left:-18%;
+  background:radial-gradient(ellipse,rgba(112,9,36,.10),transparent 70%);filter:blur(48px);
+}
+.contact-section{isolation:isolate;overflow:hidden}
+.contact-section:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;width:60%;height:360px;right:-12%;top:-34%;
+  background:radial-gradient(ellipse,rgba(160,8,43,.15),transparent 70%);filter:blur(42px);
+}
+
+/* Shared pill controls: outlined at rest, crimson wipe on hover/focus. */
+.header-cta,.hero-button,.contact-button,.vehicle-price button,.outline-button,
+.submit-enquiry,.empty-state button,.filter-toggle,.admin-link{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:var(--showroom-pill);
+  transition:color .32s var(--showroom-ease),border-color .32s var(--showroom-ease),
+    background-color .32s var(--showroom-ease),box-shadow .32s var(--showroom-ease),
+    transform .32s var(--showroom-ease);
+}
+.header-cta,.hero-button,.contact-button,.outline-button,.submit-enquiry,.empty-state button,.filter-toggle{
+  border:1px solid rgba(229,229,229,.48);background:transparent;color:var(--paper);
+  padding:14px 22px;font:500 10px/1.2 var(--font-satoshi);letter-spacing:.12em;text-transform:uppercase;
+}
+.header-cta{border-color:rgba(255,0,60,.72);color:var(--paper);padding:14px 21px}
+.hero-button,.contact-button{border-color:rgba(255,0,60,.72);color:var(--paper)}
+.vehicle-price button{border:1px solid rgba(229,229,229,.34);padding:10px 15px;color:var(--paper);background:transparent}
+.empty-state button{border-color:rgba(229,229,229,.4);color:var(--paper)}
+.submit-enquiry{background:transparent;color:#121212;border-color:rgba(18,18,18,.58)}
+.whatsapp-submit{background:transparent;color:#121212;border-color:#FF003C}
+.admin-link{border:1px solid transparent;padding:10px 14px;color:#c5c5c5}
+.header-cta:before,.hero-button:before,.contact-button:before,.vehicle-price button:before,
+.outline-button:before,.submit-enquiry:before,.empty-state button:before,.filter-toggle:before,.admin-link:before{
+  content:"";position:absolute;z-index:-1;inset:0;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .42s var(--showroom-ease);
+}
+.header-cta:hover,.hero-button:hover,.contact-button:hover,.vehicle-price button:hover,
+.outline-button:hover,.submit-enquiry:hover:not(:disabled),.empty-state button:hover,.filter-toggle:hover,.admin-link:hover{
+  color:#fff;border-color:var(--accent);box-shadow:var(--showroom-crimson-halo);transform:translateY(-2px);
+}
+.header-cta:hover:before,.hero-button:hover:before,.contact-button:hover:before,.vehicle-price button:hover:before,
+.outline-button:hover:before,.submit-enquiry:hover:not(:disabled):before,.empty-state button:hover:before,.filter-toggle:hover:before,.admin-link:hover:before,
+.header-cta:focus-visible:before,.hero-button:focus-visible:before,.contact-button:focus-visible:before{
+  transform:scaleX(1);
+}
+.header-cta svg,.hero-button svg,.contact-button svg,.vehicle-price button svg,.outline-button svg,.submit-enquiry svg,.text-link svg{
+  transition:transform .28s var(--showroom-ease);
+}
+.header-cta:hover svg,.hero-button:hover svg,.contact-button:hover svg,.vehicle-price button:hover svg,.outline-button:hover svg,.submit-enquiry:hover svg,.text-link:hover svg{transform:translateX(4px)}
+.submit-enquiry:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.text-link{width:max-content;border-radius:var(--showroom-pill);padding:9px 0;color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid rgba(255,0,60,.85);outline-offset:4px;
+}
+
+/* Smoked-glass vehicle cards. */
+.vehicle-grid{column-gap:24px;row-gap:36px}
+.vehicle-card{
+  position:relative;min-width:0;overflow:hidden;border:1px solid var(--showroom-edge);
+  border-radius:var(--showroom-radius);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  box-shadow:0 12px 36px rgba(0,0,0,.16);
+  transform:translateY(0);transition:transform .48s var(--showroom-ease),border-color .42s var(--showroom-ease),
+    background .42s var(--showroom-ease),box-shadow .48s var(--showroom-ease);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.vehicle-card:nth-child(even){transform:translateY(0)}
+.vehicle-card:hover{
+  transform:translateY(-6px);border-color:var(--showroom-edge-hot);
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow:0 22px 54px rgba(0,0,0,.3),0 0 34px rgba(255,0,60,.055);
+}
+.vehicle-image-button{border-radius:calc(var(--showroom-radius) - 1px) calc(var(--showroom-radius) - 1px) 0 0;background:#171717}
+.vehicle-image-button img{transition:transform .85s var(--showroom-ease),filter .65s var(--showroom-ease)}
+.vehicle-card:hover .vehicle-image-button img{transform:scale(1.025);filter:saturate(.92) brightness(.96)}
+.vehicle-info{padding:22px 22px 20px}
+.vehicle-make,.image-index,.availability,.collection-count span,.filters label span,.eyebrow,.vehicle-meta span{
+  font-family:var(--font-satoshi);font-weight:500;letter-spacing:.12em;
+}
+.vehicle-meta{gap:0;border-bottom:1px solid rgba(229,229,229,.13);padding:17px 0}
+.vehicle-meta span{font-size:9px;letter-spacing:.045em;padding:0 13px;border-left:1px solid rgba(229,229,229,.17)}
+.vehicle-meta span:first-child{padding-left:0;border-left:0}
+.vehicle-meta svg{display:none}
+.vehicle-price{padding-top:18px}
+.favorite{width:38px;height:38px;border-color:rgba(229,229,229,.2);background:rgba(255,255,255,.025);transition:all .25s var(--showroom-ease)}
+.favorite:hover{border-color:var(--showroom-edge-hot);color:var(--accent);transform:translateY(-1px)}
+.availability{padding:7px 10px;border:1px solid rgba(229,229,229,.18);border-radius:100px;background:rgba(18,18,18,.44);backdrop-filter:blur(8px)}
+.availability i{background:#c4d0c5}
+.availability.reserved i{background:#b9b9b9}
+.vehicle-title h3{letter-spacing:-.045em}
+.vehicle-trim{line-height:1.55}
+
+/* Inputs and selectors use the same quiet, rounded material language. */
+.search-field input,.filters select,.inventory-panel select,.form-row input,.form-row select{
+  border-radius:12px;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.search-field{padding:10px 14px;border:1px solid rgba(229,229,229,.16);border-radius:100px;background:rgba(255,255,255,.025)}
+.search-field:focus-within{border-color:rgba(255,0,60,.5);box-shadow:0 0 0 3px rgba(255,0,60,.07)}
+.filters select{padding:7px 10px;border:1px solid transparent}
+.filters select:hover{border-color:rgba(229,229,229,.2);border-radius:100px}
+.form-row input,.form-row select{border-radius:12px}
+.form-row input:focus,.form-row select:focus{border-color:#FF003C;box-shadow:0 0 0 3px rgba(255,0,60,.08)}
+.filter-toggle{border-color:rgba(229,229,229,.32);padding:10px 16px}
+.menu-toggle,.modal-close{border-radius:50%;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.menu-toggle:hover,.modal-close:hover{border-color:var(--accent);background:rgba(255,0,60,.12);transform:translateY(-1px)}
+.mobile-nav{backdrop-filter:blur(18px);background:rgba(24,24,24,.96)}
+.status-pill{border-radius:100px;padding:7px 11px;letter-spacing:.12em}
+
+/* Modal and staff surfaces inherit the softer geometry without sacrificing density. */
+.vehicle-modal{border-radius:26px;overflow:hidden;border:1px solid rgba(229,229,229,.2);animation:showroom-modal-in .48s var(--showroom-ease) both}
+.modal-close{border-radius:50%}
+.spec-grid{border:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.spec-grid div{border:0;border-bottom:1px solid rgba(18,18,18,.13);padding:13px 0;grid-template-columns:1fr;gap:6px}
+.spec-grid svg{display:none}
+.spec-grid b{grid-column:1}
+.inventory-panel,.stat-card{border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-color:var(--showroom-edge);backdrop-filter:blur(12px)}
+.outline-button{border-color:rgba(229,229,229,.38)}
+.demo-chip{border-radius:100px}
+.inventory-panel select{border-radius:100px}
+table th{letter-spacing:.14em}
+td{line-height:1.5}
+
+/* Cinematic reveal: progressive enhancement; content stays visible without JS. */
+.reveal-pending{opacity:0;transform:translate3d(0,22px,0);transition:opacity .78s var(--showroom-ease),transform .78s var(--showroom-ease);transition-delay:var(--reveal-delay,0ms)}
+.reveal-pending.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+.vehicle-card.reveal-pending{transition-duration:.82s}
+@keyframes showroom-modal-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal-pending{opacity:1;transform:none}
+}
+@media(max-width:650px){
+  .vehicle-grid{row-gap:22px}
+  .vehicle-info{padding:19px 17px 17px}
+  .vehicle-card:hover{transform:translateY(-2px)}
+  .vehicle-meta span{padding:0 9px;font-size:8px}
+  .vehicle-meta span:first-child{padding-left:0}
+  .hero:before{width:110vw;height:85vw;right:-35%;top:-8%;opacity:.7}
+  .vehicle-modal{border-radius:0}
+  .header-cta,.hero-button,.contact-button,.outline-button,.submit-enquiry{min-height:46px}
+}
