@@ -667,3 +667,14 @@ body{font-family:var(--font-plus-jakarta)}
 @media(prefers-reduced-motion:reduce){.drive-mode-card{transition:none}}
 
 :root{color-scheme:light}
+
+/* Newly filtered inventory cards enter with a restrained editorial lift. */
+@keyframes vehicle-filter-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.vehicle-card{animation:vehicle-filter-in .46s cubic-bezier(.22,.72,.18,1) both}
+.vehicle-card:nth-child(2){animation-delay:35ms}
+.vehicle-card:nth-child(3){animation-delay:70ms}
+.vehicle-card:nth-child(4){animation-delay:105ms}
+.vehicle-card:nth-child(5){animation-delay:140ms}
+.vehicle-card:nth-child(6){animation-delay:175ms}
+.vehicle-card:nth-child(7){animation-delay:210ms}
+@media(prefers-reduced-motion:reduce){.vehicle-card{animation:none}}
