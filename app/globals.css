@@ -665,3 +665,5 @@ body{font-family:var(--font-plus-jakarta)}
  .compare-dock{width:max-content;max-width:96vw}
 }
 @media(prefers-reduced-motion:reduce){.drive-mode-card{transition:none}}
+
+:root{color-scheme:light}
