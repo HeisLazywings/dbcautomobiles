@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Heart, Menu, MessageCircle, Search, ShieldCheck, X, GitCompareArrows, ChevronLeft, ChevronRight, CalendarDays, Gauge, Wind, Sparkles, MapPin } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Heart, Menu, MessageCircle, Search, ShieldCheck, X, GitCompareArrows, ChevronLeft, ChevronRight, CalendarDays, Sparkles, MapPin } from 'lucide-react'
 
 type Category = 'Exterior' | 'Interior & Cabin' | 'Dashboard & Tech'
 type Photo = { src:string; label:string; category:Category }
@@ -112,7 +112,6 @@ export default function Page(){
  const selectHighlight=(h:Highlight)=>{setHighlight(h);setPhotoCategory('All Photos');setPhotoIndex(h.photo)}
  const toggleCompare=(id:string)=>setCompare(old=>old.includes(id)?old.filter(x=>x!==id):old.length<2?[...old,id]:[old[1],id])
  const compared=compare.map(id=>vehicles.find(v=>v.id===id)).filter(Boolean) as Vehicle[]
- const selectedIndex=selected?selected.photos.findIndex(p=>p.src===visiblePhotos[photoIndex]?.src):-1
  const enquiryMessage=selected?'Hello AYM Cars, I would like to arrange a private viewing in Zaria for the '+selected.year+' '+selected.make+' '+selected.model+'. Viewing: '+viewing+'. Purchase plan: '+interest+'. Swap: '+swap+'. Name: '+(name||'Not provided')+'. Phone: '+(phone||'Not provided')+'. Please confirm availability, exact vehicle details, price and viewing location.':''
  const whatsappHref='https://wa.me/'+waNumber+'?text='+encodeURIComponent(enquiryMessage)
  const compareMessage=compared.length===2?'Hello AYM Cars, please help me compare the '+compared[0].year+' '+compared[0].make+' '+compared[0].model+' and '+compared[1].year+' '+compared[1].make+' '+compared[1].model+'. I would like details, prices and Zaria viewing options.':''
