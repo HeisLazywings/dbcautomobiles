@@ -41,7 +41,6 @@ const rxPhotos:Photo[] = [
  photo('ot7qS9lP','Rear leather cabin','Interior & Cabin'),
  photo('16295Zhb','Dashboard and centre console','Dashboard & Tech'),
  photo('Wmg1sVP2','Instrument cluster','Dashboard & Tech'),
- photo('eRmyeb0k','Front grille detail','Exterior')
 ]
 const camryPhotos:Photo[] = [
  photo('6i8bnGfV','Front view','Exterior'),photo('o2H0Hv10','Front three-quarter','Exterior'),
